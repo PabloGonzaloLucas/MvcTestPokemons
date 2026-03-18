@@ -1,0 +1,29 @@
+﻿@model List<Carta>
+
+<h1>Cartas</h1>
+<form method="post">
+    <input type="text" name="Nombre"/>
+    <button>Buscar</button>
+</form>
+
+@foreach(Carta carta in Model)
+{
+    <div>
+        <img src="@carta.Imagen" alt="@carta.NombreImagen"/>
+        <h1>@carta.Nombre</h1>
+        <h1>@carta.Rareza</h1>
+        <h1>@carta.NombreRareza</h1>
+        <h1>@carta.Propiedades.MainType</h1>
+        <h1>@carta.Propiedades.Pt</h1>
+        @if (@carta.Propiedades.EvolvesFrom != null)
+        {
+            <h1>@carta.Propiedades.EvolvesFrom</h1>
+        }
+        @if (@carta.Propiedades.EvolvesTo != null)
+        {
+            <h1>@carta.Propiedades.EvolvesTo</h1>
+        }
+       
+        <h1>@carta.Propiedades.Tipo</h1>
+    </div>
+}
